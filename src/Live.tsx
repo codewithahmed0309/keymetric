@@ -8,6 +8,7 @@ import { download } from './Certificate'
 import { lessons } from './lessons'
 import { lessonPassed, isUnlocked, examEligible } from './engine'
 import { Auth } from './Auth'
+import { Policy, Footer } from './Policies'
 
 const sb = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
 const btn = 'rounded-lg bg-blue-700 px-4 py-2 text-white', input = 'mt-1 block w-full rounded border bg-white p-2'
@@ -152,6 +153,7 @@ export function LiveApp() {
     <main className="mx-auto max-w-5xl space-y-5 p-4"><Routes>
       <Route path="/" element={<Home />} />
       <Route path="/verify" element={<Find />} />
+      {(['privacy', 'terms', 'refunds', 'contact'] as const).map(n => <Route key={n} path={'/' + n} element={<Policy key={n} name={n} />} />)}
       <Route path="*" element={<Navigate to="/" />} />
       <Route path="/login" element={s ? <Navigate to="/dashboard" /> : <Auth key="l" sb={sb} mode="login" />} />
       <Route path="/register" element={s ? <Navigate to="/dashboard" /> : <Auth key="r" sb={sb} mode="register" />} />
@@ -163,5 +165,6 @@ export function LiveApp() {
       <Route path="/certificate" element={guard(<Certificate />)} />
       <Route path="/verify/:certificateId" element={<Verify />} />
     </Routes></main>
+    <Footer />
   </BrowserRouter>
 }
