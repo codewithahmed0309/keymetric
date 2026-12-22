@@ -1,0 +1,18 @@
+@import "tailwindcss";
+body { @apply min-h-screen bg-linear-to-b from-blue-50 to-slate-100 text-slate-900; }
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm; }
+  .hero { @apply rounded-2xl bg-linear-to-r from-slate-900 to-blue-800 p-6 text-white; }
+}
+progress { @apply h-2 overflow-hidden rounded-full; }
+progress::-webkit-progress-bar { @apply bg-slate-200; }
+progress::-webkit-progress-value { @apply bg-blue-500; }
+@layer components {
+  .btn { @apply rounded-lg px-5 py-2.5 font-semibold; }
+  .title { @apply mb-4 text-2xl font-bold; }
+}
+@layer base {
+  form { @apply mx-auto rounded-2xl border border-slate-200 bg-white p-8 shadow-lg; }
+  input { @apply rounded-lg border-slate-300; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { @apply outline-2 outline-offset-2 outline-blue-500; }
+}
